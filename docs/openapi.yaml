@@ -19,7 +19,8 @@ paths:
     get:
       operationId: getStatus
       summary: Get service status
-      description: Returns the current status of the service and the health of its
+      description:
+        Returns the current status of the service and the health of its
         components.
       tags:
         - Status
@@ -97,6 +98,14 @@ paths:
                   description: Language of the response
                   example: en-US
                   default: en-US
+                translationContext:
+                  type: string
+                  maxLength: 250
+                  description: |
+                    Optional translation context written by the caller.
+                    When non-empty it must be between 3 and 250 characters and is added to
+                    the prompt. Omit it or send an empty string to check without context.
+                  example: Industrial machinery manual
         description: Input data for check
         required: true
       responses:
@@ -134,7 +143,8 @@ paths:
     post:
       operationId: postMultisegmentCheck
       summary: Check multiple bilingual segments for translation issues
-      description: Analyze up to 10 bilingual segments independently and return one
+      description:
+        Analyze up to 10 bilingual segments independently and return one
         result per segment, in input order.
       tags:
         - Check
@@ -177,6 +187,15 @@ paths:
                   description: Language of the responses
                   example: en-US
                   default: en-US
+                translationContext:
+                  type: string
+                  maxLength: 250
+                  description: |
+                    Optional translation context written by the caller, applied to every
+                    segment. When non-empty it must be between 3 and
+                    250 characters and is added to the prompt. Omit it or send an empty
+                    string to check without context.
+                  example: Industrial machinery manual
                 model:
                   type: string
                   description: Optional language check model
@@ -501,7 +520,8 @@ paths:
     get:
       operationId: getWallet
       summary: Get wallet information
-      description: Returns the current status of the user's wallet, including balance
+      description:
+        Returns the current status of the user's wallet, including balance
         and transaction history.
       tags:
         - Wallet
@@ -652,7 +672,8 @@ components:
           example: 123
         user:
           type: string
-          description: User identifier (e.g., email) associated with the request (if
+          description:
+            User identifier (e.g., email) associated with the request (if
             available)
           example: user@example.com
         apiKey:

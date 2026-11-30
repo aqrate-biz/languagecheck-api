@@ -6,7 +6,9 @@ An [RSS feed](/changelog/feed.xml) of these releases is updated on each document
 
 ## Unreleased
 
-- No changes yet.
+### Added
+
+- Optional `translationContext` on `POST /check` and `POST /multisegment-check`. When set, it must be between 3 and 250 characters and is added to the prompt. Omit it or send an empty string to check without translation context. On `POST /multisegment-check` the same text applies to every segment.
 
 ## 2.2.0 - 2026-11-26
 

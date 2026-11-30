@@ -39,11 +39,13 @@ The response also includes an **overall verdict** for the segment and an **ambig
 
 Explanations can be returned in a configurable language, making it straightforward to surface QA feedback directly to translators or reviewers in their preferred language.
 
+An optional `translationContext` adds caller-written translation context to the check. When set, it must be between 3 and 250 characters. Omit it or send an empty string to check without that context.
+
 ---
 
 ### POST /multisegment-check — Batch Translation Quality Evaluation
 
-This endpoint evaluates multiple bilingual segments in a single request. It accepts between 1 and 10 segments, with shared source, target, and response languages. Each segment must have a unique `id` and contains its own source text and translation.
+This endpoint evaluates multiple bilingual segments in a single request. It accepts between 1 and 10 segments, with shared source, target, and response languages. Each segment must have a unique `id` and contains its own source text and translation. An optional `translationContext` applies the same caller-written translation context to every segment. When set, it must be between 3 and 250 characters. Omit it or send an empty string to check without that context.
 
 Segments are evaluated independently. The response contains one item per segment, in the same order as the request, and uses the supplied `id` to correlate each result with its input. A successful item contains the same structured quality evaluation returned by `POST /check`. If an individual segment is invalid or cannot be processed, only that item contains an error; the remaining valid segments can still complete successfully.
 
